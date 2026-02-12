@@ -9,6 +9,7 @@ import SwiftUI
 
 struct TimerView: View {
     @ObservedObject var viewModel: ContentViewModel
+    @Namespace private var namespace
     
     var body: some View {
         VStack {
@@ -20,26 +21,33 @@ struct TimerView: View {
                 .fontWeight(.semibold)
             
             HStack{
-                Button(viewModel.isRunning ? "Pause" : "Start") {
-                    viewModel.isRunning ? viewModel.stop() : viewModel.start()
-                }
-                .padding()
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(viewModel.isRunning ? Color.yellow : Color.green)
-                .cornerRadius(10)
                 
+                Button(action: {
+                    withAnimation(.spring()) {
+                        viewModel.isRunning ? viewModel.stop() : viewModel.start()
+                    }
+                }) {
+                    Text(viewModel.isRunning ? "Stop" : "Start")
+                        .font(.headline)
+                        .withDefaultButtonStyle(
+                            backgroundColor: viewModel.isRunning ? .yellow : .green
+                        )
+                }
+                .withPressableStyle(scaledAmount: 0.9)
+                .matchedGeometryEffect(id: "startStop", in: namespace)
+
+                
+                                
                 Spacer()
                 
                 Button(action: {
-                    
+                    viewModel.reset()
                 }, label: {
                     Text("Reset")
                         .font(.headline)
-                        .withDefaultButtonStyle()
+                        .withDefaultButtonStyle(backgroundColor: Color.red)
                 })
                 .withPressableStyle(scaledAmount: 0.9)
-
 
             }
                         
