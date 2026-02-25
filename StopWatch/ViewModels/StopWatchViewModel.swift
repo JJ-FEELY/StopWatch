@@ -1,5 +1,5 @@
 //
-//  ContentViewModel.swift
+//  StopWatchViewModel.swift
 //  StopWatch
 //
 //  Created by Michael Feely on 09/02/2026.
@@ -7,13 +7,13 @@
 
 import Foundation
 import Combine
-final class ContentViewModel: ObservableObject {
+final class StopWatchViewModel: ObservableObject {
     @Published var time: String = "00:00:00"
     @Published var isRunning: Bool = false
     
-    private var timer: Timer?
-    private var startDate: Date?
-    private var accumulatedTime: Int = 0
+    var timer: Timer?
+    var startDate: Date?
+    var accumulatedTime: Int = 0
 
     private let startDateKey = "startDate"
     private let accumulatedKey = "accumulatedTime"
@@ -71,12 +71,12 @@ final class ContentViewModel: ObservableObject {
     }
 
     func startTimer() {
-            timer?.invalidate()
-
-            timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-                self?.updateDisplay()
-            }
+        timer?.invalidate()
+        
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            self?.updateDisplay()
         }
+    }
 
     func updateDisplay() {
         var total = accumulatedTime
