@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TimerView: View {
-    @ObservedObject var viewModel: ContentViewModel
+    @ObservedObject var viewModel: StopWatchViewModel
     @Namespace private var namespace
     
     var body: some View {
