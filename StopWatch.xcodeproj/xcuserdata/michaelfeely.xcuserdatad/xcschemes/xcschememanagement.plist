@@ -9,6 +9,29 @@
 			<key>orderHint</key>
 			<integer>0</integer>
 		</dict>
+		<key>StopWatchTests.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>C06CC17E2F3A09C700591105</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>C06CC18B2F3A09C900591105</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>C06CC1952F3A09C900591105</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
 	</dict>
 </dict>
 </plist>
