@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TimerView: View {
-    @ObservedObject var viewModel: ContentViewModel
+    @ObservedObject var viewModel: TimerViewModel
     
     var body: some View {
         VStack {

@@ -11,7 +11,7 @@ import SwiftUI
 struct StopWatchApp: App {
     var body: some Scene {
         WindowGroup {
-            TimerView(viewModel: ContentViewModel())
+            TimerView(viewModel: TimerViewModel())
         }
     }
 }
